@@ -21,8 +21,8 @@
       '<a class="logo" href="index.html" aria-label="SERSOZ ana sayfa">' + WM + '</a>' +
       '<button type="button" class="menu-ac" aria-expanded="false" aria-controls="anaMenu">Menü</button>' +
       '<nav class="menu" id="anaMenu" aria-label="Ana menü">' +
-        l('hizmetler.html', 'Hizmetler') + l('bilgi.html', 'Bilgi Bankası') + l('hakkimda.html', 'Hakkımda') +
-        '<a class="dug" href="index.html#iletisim">İletişime geçin</a>' +
+        l('hizmetler.html', 'Hizmetler') + l('index.html#projeler', 'Projeler') + l('hakkimda.html', 'Hakkımda') + l('bilgi.html', 'Bilgi Bankası') +
+        '<a class="dug dug-kucuk" href="index.html#iletisim">İletişim</a>' +
       '</nav></div>';
     var dug = ust.querySelector('.menu-ac'), menu = ust.querySelector('.menu');
     dug.addEventListener('click', function () {
