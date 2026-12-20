@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080b">
+<title>SERSOZ · Hareket eden her şeyin arkasında bir satır kod var</title>
+<meta name="description" content="SERSOZ: PLC, robot, makine görüşü ve SCADA. Kaydırarak canlı bir robot hücresinin içinde gezin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kesif.css?v=20261220a">
+</head>
+<body>
+<canvas id="hucre" aria-label="Canlı 3D robot hücresi: konveyör, lazer tarama kapısı, robot kol, PLC panosu ve SCADA ekranı"></canvas>
+<div class="perde" aria-hidden="true"></div>
+
+<header class="ust">
+  <a class="logo" href="kesif.html" aria-label="SERSOZ"><span class="wm">SERS<span class="mercek"></span>Z</span></a>
+  <nav>
+    <a href="hizmetler.html">Çözümler</a>
+    <a href="hakkimda.html">Kurumsal</a>
+    <a href="bilgi.html">Bilgi Bankası</a>
+    <a class="teklif" href="iletisim.html">Teklif isteyin</a>
+  </nav>
+</header>
+
+<ol class="duraklar" aria-hidden="true">
+  <li>Hücre</li><li>Robot</li><li>Görüş</li><li>PLC</li><li>SCADA</li><li>İletişim</li>
+</ol>
+<div class="hud" aria-hidden="true"><span class="nokta"></span><span id="hud">J1 —</span></div>
+
+<main>
+  <section data-durak class="giris">
+    <p class="kod">SERSOZ / OTOMASYON MÜHENDİSLİĞİ / İZMİR</p>
+    <h1>Hareket eden<br>her şeyin arkasında<br><em>bir satır kod var.</em></h1>
+    <p class="alt">O kodu biz yazıyoruz. PLC, robot, makine görüşü ve SCADA; projeden devreye almaya kadar.</p>
+    <p class="kaydir">Kaydırın, hücrenin içine girelim</p>
+  </section>
+
+  <section data-durak class="durak sag">
+    <p class="kod">01 · ROBOTLU HÜCRELER</p>
+    <h2>Altı eksen,<br><em>milimetre hassasiyet.</em></h2>
+    <p>Bu robot şu an gerçek ters kinematikle çalışıyor: her koli için eklem açılarını yeniden hesaplıyor, paleti kat kat diziyor. Sahada da aynısını yapıyoruz: Fanuc, UR, Kuka ve ABB robotları PLC, güvenlik ve görüntü sistemiyle tek hücrede.</p>
+    <a class="bag" href="hizmetler.html#robot">Robotlu hücreler →</a>
+  </section>
+
+  <section data-durak class="durak">
+    <p class="kod">02 · MAKİNE GÖRÜŞÜ</p>
+    <h2>Göremediğini<br><em>ölçemezsin.</em></h2>
+    <p>Lazer profil sensörü bandın üstünden geçen her koliyi tarıyor; nokta bulutu kapının üstünde canlı oluşuyor. Gerçek hatlarda bu veriyle boyut, kaynak ağzı ve eksik parça kontrolü yapıp sonucu PLC'ye gönderiyoruz.</p>
+    <a class="bag" href="hizmetler.html#gorus">Makine görüşü →</a>
+  </section>
+
+  <section data-durak class="durak sag">
+    <p class="kod">03 · PLC VE PANO</p>
+    <h2>Hücrenin<br><em>sinir sistemi.</em></h2>
+    <p>Yanıp sönen her LED bir giriş ya da çıkış. Siemens, Beckhoff, CODESYS ve Delta ile parametrik, okunur, bakımı kolay PLC yazılımı yazıyoruz; bir sonraki revizyonda baştan yazmanız gerekmiyor.</p>
+    <a class="bag" href="hizmetler.html#plc">PLC ve makine otomasyonu →</a>
+  </section>
+
+  <section data-durak class="durak">
+    <p class="kod">04 · SCADA VE VERİ</p>
+    <h2>Tesisin tamamı<br><em>tek ekranda.</em></h2>
+    <p>Robot her koliyi bıraktığında ekrandaki sayaç artıyor; trendler canlı akıyor. Arıtma tesislerinden paletleme hatlarına kadar SCADA, HMI ve üretim verisi panoları kuruyoruz.</p>
+    <a class="bag" href="hizmetler.html#scada">SCADA ve HMI →</a>
+  </section>
+
+  <section data-durak class="son">
+    <p class="kod">05 · SIRA SİZDE</p>
+    <h2>Sizin hattınızı<br><em>konuşalım.</em></h2>
+    <a class="eposta" href="iletisim.html">Teklif isteyin <span>→</span></a>
+    <div class="baglar">
+      <a href="hizmetler.html"><b>Çözümler</b><span>7 uzmanlık alanı</span></a>
+      <a href="index.html#projeler"><b>Projeler</b><span>Arıtmadan paletlemeye</span></a>
+      <a href="hakkimda.html"><b>Kurumsal</b><span>Biz kimiz</span></a>
+      <a href="bilgi.html"><b>Bilgi Bankası</b><span>Teknik yazılar</span></a>
+    </div>
+    <p class="dip">© 2026 SERSOZ · İzmir · <a href="visioncap.html">VisionCap</a> · <a href="mecalib/">MecaLib</a> · <a href="electrolib/">ElectroLib</a> · <a href="magaza.html">Mağaza</a></p>
+  </section>
+</main>
+<script type="module" src="hucre.js?v=20261220a"></script>
+</body>
+</html>
