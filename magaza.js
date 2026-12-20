@@ -255,7 +255,8 @@
       ml('kategori.html?liste=yeni', 'Yeni Ürünler', 'yeni') +
       ml(katLink('makine-gorusu'), 'Makine Görüşü', 'makine-gorusu') +
       ml('kategori.html?liste=hepsi', 'Tüm Ürünler', 'hepsi') +
-      '<a class="menu-link" href="projeler.html">← Sercan'ın Projeleri</a>' +
+      '<a class="menu-link" href="index.html">← SERSOZ ana sayfa</a>' +
+      '<a class="menu-link" href="hizmetler.html">Hizmetler</a>' +
       '<span class="sag">Destek: <b>' + esc(AYAR.telefon || AYAR.eposta) + '</b></span>' +
       '</div>';
     ust.parentNode.insertBefore(menu, ust.nextSibling);
@@ -284,8 +285,8 @@
         KATEGORILER.slice(0, 6).map(function (c) { return '<li><a href="' + katLink(c.id) + '">' + esc(c.ad) + '</a></li>'; }).join('') +
       '</ul></div>' +
       '<div><h3>Müşteri Hizmetleri</h3><ul>' +
-        '<li><a href="projeler.html">Sercan'ın Projeleri</a></li>' +
-        '<li><a href="index.html">SERSOZ ana sayfa</a></li>' +
+        '<li><a href="hakkimda.html">Hakkımda</a></li>' +
+        '<li><a href="index.html#uygulamalar">Uygulamalar</a></li>' +
         '<li><a href="kosullar.html">Satış Koşulları</a></li>' +
         '<li><a href="kosullar.html#iade">İade ve Değişim</a></li>' +
         '<li><a href="kosullar.html#teslimat">Kargo ve Teslimat</a></li>' +

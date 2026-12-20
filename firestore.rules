@@ -1168,6 +1168,26 @@ service cloud.firestore {
         && request.resource.data.guncel == request.time;
     }
 
+    /* Bilgi Bankası (sersoz.com/bilgi.html): yönetici yazar, herkes yalnız yayındakileri okur.
+       baslik ≤150 · ozet ≤300 · etiket ≤40 · icerik (Markdown) ≤100000 · yayinda bool
+       olusturma: ilk kayıtta sunucu zamanı, sonra değişmez · guncel: her kayıtta sunucu zamanı.
+       Okuma kuralı sorguyu da sınırlar: herkese açık liste where('yayinda','==',true) ile istenmeli. */
+    function yaziGecerli() {
+      return request.resource.data.keys().hasOnly(['baslik', 'ozet', 'etiket', 'icerik', 'yayinda', 'olusturma', 'guncel'])
+        && request.resource.data.baslik is string && request.resource.data.baslik.size() > 0 && request.resource.data.baslik.size() <= 150
+        && request.resource.data.ozet is string && request.resource.data.ozet.size() <= 300
+        && request.resource.data.etiket is string && request.resource.data.etiket.size() <= 40
+        && request.resource.data.icerik is string && request.resource.data.icerik.size() <= 100000
+        && request.resource.data.yayinda is bool
+        && request.resource.data.guncel == request.time;
+    }
+    match /yazilar/{yaziId} {
+      allow read: if resource.data.yayinda == true || yonetici();
+      allow create: if yonetici() && yaziGecerli() && request.resource.data.olusturma == request.time;
+      allow update: if yonetici() && yaziGecerli() && request.resource.data.olusturma == resource.data.olusturma;
+      allow delete: if yonetici();
+    }
+
     /* Açıkça eşleşmeyen her yol kapalıdır (varsayılan zaten budur; niyet beyanı). */
     match /{belge=**} {
       allow read, write: if false;

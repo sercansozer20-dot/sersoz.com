@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317191c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d9480f'/%3E%3Cpath d='M6 37.5 58 26.5' stroke='%23d9480f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css?v=20261220a">
+<title>Yazı yönetimi | SERSOZ</title>
+<meta name="description" content="SERSOZ Bilgi Bankası yönetim sayfası.">
+<link rel="canonical" href="https://sersoz.com/bilgi-yonet.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yazı yönetimi | SERSOZ">
+<meta property="og:description" content="SERSOZ Bilgi Bankası yönetim sayfası.">
+<meta property="og:url" content="https://sersoz.com/bilgi-yonet.html">
+<meta property="og:image" content="https://sersoz.com/gorsel/tarama.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+<header id="ust"></header>
+<main id="icerik">
+<div class="kap">
+  <section class="sayfa-bas" style="padding-bottom:0">
+    <span class="etiket">Yönetim</span>
+    <h1>Bilgi Bankası yazıları</h1>
+    <p id="girisDurum">Yazı eklemek için yönetici hesabıyla giriş yap.</p>
+    <div class="dugler"><button type="button" class="dug dug-koyu" id="girisDug">Google ile giriş yap</button><button type="button" class="dug" id="cikisDug" hidden>Çıkış yap</button></div>
+  </section>
+  <div class="yonet" id="yonet" hidden>
+    <aside class="panel">
+      <button type="button" class="dug dug-ana dug-kucuk" id="yeniDug" style="width:100%;margin-bottom:12px">+ Yeni yazı</button>
+      <div class="yonet-liste" id="yonetListe"></div>
+    </aside>
+    <section class="panel">
+      <form id="form" autocomplete="off">
+        <div class="alan"><label for="fBaslik">Başlık</label><input id="fBaslik" maxlength="150" required></div>
+        <div class="alan"><label for="fOzet">Kısa özet (listede görünür)</label><input id="fOzet" maxlength="300"></div>
+        <div class="alan"><label for="fEtiket">Konu etiketi (ör. PLC, SCADA, Robot)</label><input id="fEtiket" maxlength="40" list="etiketOneri"><datalist id="etiketOneri"></datalist></div>
+        <div class="alan"><label for="fIcerik">İçerik</label><textarea id="fIcerik" maxlength="100000" placeholder="# Başlık&#10;Paragraf metni. **kalın**, *eğik*, `kod`&#10;- madde&#10;[bağlantı](https://...)&#10;![resim](https://...)"></textarea></div>
+        <div class="dugler" style="margin-top:0;align-items:center">
+          <button type="submit" class="dug dug-koyu" id="kaydetDug">Kaydet (taslak)</button>
+          <button type="button" class="dug dug-ana" id="yayinDug">Kaydet ve yayınla</button>
+          <button type="button" class="dug" id="onizDug">Önizleme</button>
+          <button type="button" class="dug" id="silDug" hidden style="margin-left:auto;color:#d92d20">Sil</button>
+        </div>
+        <p class="durum" id="durum" role="status" style="margin-top:12px"></p>
+      </form>
+      <div class="icerik" id="oniz" hidden style="border-top:1px solid var(--cizgi);padding-top:20px"></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer id="alt"></footer>
+<script src="site.js?v=20261220a"></script>
+<script type="module" src="bilgi-yonet.js?v=20261220a"></script>
+</body>
+</html>

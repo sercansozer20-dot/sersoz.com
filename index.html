@@ -3,148 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SERSOZ</title>
-<meta name="description" content="Elif'in Dolabı, VisionCap, ElectroLib, MecaLib, TriFed, TOEFL Kart ve Sercan'ın Projeleri.">
-<meta name="theme-color" content="#f5f3ef">
-<link rel="canonical" href="https://sersoz.com/">
+<meta name="theme-color" content="#17191c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317191c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d9480f'/%3E%3Cpath d='M6 37.5 58 26.5' stroke='%23d9480f' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Fraunces:ital,wght@1,500&family=Barlow:wght@400;500;600;700&display=swap">
-<style>
-  /* Giriş: "Kim giriyor?" profil seçimi. Bu sayfa giris.css'e bağlı değil. */
-  :root { --ana: #d9480f; --metin: #1f2328; --ikinci: #6b6f76; --zemin: #f5f3ef; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
-    background: var(--zemin); color: var(--metin); font: 16px/1.5 "Barlow", "Segoe UI", sans-serif;
-  }
-  a { color: inherit; text-decoration: none; }
-
-  .logo { margin-top: 32px; }
-  .wm { display: inline-flex; align-items: center; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 24px; line-height: 1; }
-  .wm .mercek { position: relative; display: inline-block; width: .8em; height: .8em; margin: 0 .035em; border: .15em solid currentColor; border-radius: 50%; }
-  .wm .mercek::before { content: ""; position: absolute; inset: 0; margin: auto; width: .22em; height: .22em; border-radius: 50%; background: var(--ana); }
-  .wm .mercek::after { content: ""; position: absolute; left: -.42em; right: -.42em; top: 50%; height: .055em; transform: translateY(-50%) rotate(-12deg); background: var(--ana); }
-
-  main { flex: 1; width: 100%; max-width: 1100px; padding: 24px 20px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  h1 { margin: 0 0 6px; font-family: "Archivo", sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.01em; text-align: center; }
-  .alt-baslik { margin: 0 0 44px; color: var(--ikinci); text-align: center; }
-
-  /* Kapılar yan yana sarılır; yeni bir kapı eklemek için yalnız <a class="profil"> eklemek yeter. */
-  .profiller { display: flex; flex-wrap: wrap; gap: 40px clamp(20px, 3vw, 36px); justify-content: center; width: 100%; }
-  .profil { width: 172px; display: flex; flex-direction: column; align-items: center; text-align: center; outline: none; }
-  .resim {
-    position: relative; width: 100%; aspect-ratio: 1; border-radius: 28px; overflow: hidden;
-    display: grid; place-items: center; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
-    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
-  }
-  .resim::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 #fff; transition: box-shadow .25s; }
-  .profil:hover .resim, .profil:focus-visible .resim { transform: translateY(-6px) scale(1.03); box-shadow: 0 22px 40px -14px rgba(0, 0, 0, .4); }
-  .profil:hover .resim::after, .profil:focus-visible .resim::after { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .9); }
-  .profil:focus-visible .resim { outline: 3px solid var(--ana); outline-offset: 4px; }
-
-  .elif { background: linear-gradient(145deg, #f3d6cf 0%, #d99a90 55%, #a8625d 100%); }
-  .elif .harf { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(84px, 13vw, 128px); color: #fff8f5; line-height: 1; transform: translateY(-4%); }
-  .visioncap { background: radial-gradient(120% 100% at 30% 15%, #1d2b24 0%, #0b0f14 70%); }
-  .visioncap svg { width: 58%; height: 58%; }
-  .electrolib { background: linear-gradient(150deg, #8b7fff 0%, #5b4bf5 55%, #3a2bc4 100%); }
-  .electrolib svg { width: 56%; height: 56%; }
-  .mecalib { background: radial-gradient(110% 90% at 30% 20%, #24384a 0%, #0f1720 75%); }
-  .mecalib svg { width: 62%; height: auto; }
-  .sercan { background: #15171a; }
-  .sercan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6; }
-  .sercan .harf { position: relative; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(76px, 12vw, 116px); color: #fff; line-height: 1; }
-  .sercan .harf i { color: var(--ana); font-style: normal; }
-
-  .trifed { background: linear-gradient(145deg, #a29bfe 0%, #6c5ce7 55%, #3d2f9e 100%); }
-  .trifed img { width: 62%; height: 62%; object-fit: contain; border-radius: 22%; box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .45); }
-
-  .toefl { background: linear-gradient(145deg, #2a2670 0%, #1e1b4b 55%, #0e1121 100%); }
-  .toefl img { width: 66%; height: 66%; object-fit: contain; }
-
-  .ad { margin-top: 18px; font-weight: 700; font-size: 20px; }
-  .tanim { margin-top: 2px; font-size: 14px; color: var(--ikinci); }
-  .gir { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #d6d2ca; font-weight: 600; font-size: 14px; transition: background .2s, color .2s, border-color .2s; }
-  .gir::after { content: "→"; transition: transform .2s; }
-  .profil:hover .gir, .profil:focus-visible .gir { background: var(--metin); border-color: var(--metin); color: #fff; }
-  .profil:hover .gir::after { transform: translateX(3px); }
-
-  footer { padding: 18px; font-size: 12px; color: var(--ikinci); }
-
-  @media (max-width: 640px) {
-    .profiller { gap: 26px 16px; }
-    .profil { width: calc(50% - 8px); }
-  }
-  @media (max-width: 480px) {
-    .resim { border-radius: 22px; }
-    .ad { font-size: 17px; margin-top: 12px; }
-    .tanim { font-size: 12.5px; }
-    .gir { height: 34px; padding: 0 12px; font-size: 13px; white-space: nowrap; gap: 5px; }
-    .alt-baslik { margin-bottom: 30px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .resim, .gir { transition: none; } }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css?v=20261220a">
+<title>SERSOZ | Sercan Sözer · Otomasyon, Robotik ve Makine Görüşü</title>
+<meta name="description" content="Mekatronik mühendisi Sercan Sözer: PLC ve SCADA yazılımı, robot programlama, 3D makine görüşü, OT ağ güvenliği ve üretim verisi izleme. İzmir.">
+<link rel="canonical" href="https://sersoz.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SERSOZ | Sercan Sözer · Otomasyon, Robotik ve Makine Görüşü">
+<meta property="og:description" content="Mekatronik mühendisi Sercan Sözer: PLC ve SCADA yazılımı, robot programlama, 3D makine görüşü, OT ağ güvenliği ve üretim verisi izleme. İzmir.">
+<meta property="og:url" content="https://sersoz.com/">
+<meta property="og:image" content="https://sersoz.com/gorsel/tarama.jpg">
+<meta property="og:locale" content="tr_TR">
 </head>
 <body>
-<a class="logo" href="index.html" aria-label="SERSOZ ana sayfa"><span class="wm" aria-hidden="true">SERS<span class="mercek"></span>Z</span></a>
-
-<main>
-  <h1>Kim giriyor?</h1>
-  <p class="alt-baslik">Devam etmek için bir profil seçin.</p>
-
-  <div class="profiller">
-    <a class="profil" href="elif.html">
-      <span class="resim elif"><span class="harf" aria-hidden="true">E</span></span>
-      <span class="ad">Elif'in Dolabı</span>
-      <span class="tanim">Giyim · Stok takibi</span>
-      <span class="gir">Giriş yap</span>
-    </a>
-    <a class="profil" href="visioncap.html">
-      <span class="resim visioncap">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#f0f6fc" stroke-width="5"/><path d="M32 10v12M51 21l-10 6M51 43l-10-6M32 54V42M13 43l10-6M13 21l10 6" stroke="#f0f6fc" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="32" cy="32" r="7" fill="#3fb950"/></svg>
-      </span>
-      <span class="ad">VisionCap</span>
-      <span class="tanim">Görüntü işleme dersleri</span>
-      <span class="gir">Giriş yap</span>
-    </a>
-    <a class="profil" href="electrolib/">
-      <span class="resim electrolib">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32h10l4-9 6 18 6-18 6 18 4-9h12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="32" r="3.5" fill="#ffd166"/><circle cx="56" cy="32" r="3.5" fill="#ffd166"/></svg>
-      </span>
-      <span class="ad">ElectroLib</span>
-      <span class="tanim">Elektronik dersleri</span>
-      <span class="gir">Giriş yap</span>
-    </a>
-    <a class="profil" href="mecalib/">
-      <span class="resim mecalib"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#ff7a3d" d="M43 6h14l2 11 7 3 9-7 10 10-7 9 3 7 11 2v14l-11 2-3 7 7 9-10 10-9-7-7 3-2 11H43l-2-11-7-3-9 7-10-10 7-9-3-7-11-2V43l11-2 3-7-7-9 10-10 9 7 7-3z"/><circle cx="50" cy="50" r="17" fill="#0f1720"/><circle cx="50" cy="50" r="7" fill="#eef2f6"/></svg></span>
-      <span class="ad">MecaLib</span>
-      <span class="tanim">Makine mühendisliği dersleri</span>
-      <span class="gir">Giriş yap</span>
-    </a>
-    <a class="profil" href="projeler.html">
-      <span class="resim sercan"><img src="gorsel/tarama.jpg" alt="" width="620" height="470"><span class="harf" aria-hidden="true">S<i>.</i></span></span>
-      <span class="ad">Sercan'ın Projeleri</span>
-      <span class="tanim">3D görüş · Robotik · Market</span>
-      <span class="gir">Giriş yap</span>
-    </a>
-    <a class="profil" href="trifed/">
-      <span class="resim trifed"><img src="trifed/icon-192.png" alt="" width="192" height="192"></span>
-      <span class="ad">TriFed</span>
-      <span class="tanim">Rota · Keşif · Puan</span>
-      <span class="gir">Giriş yap</span>
-    </a>
-    <a class="profil" href="toefl/">
-      <span class="resim toefl"><img src="toefl/icons/icon.svg" alt="" width="192" height="192"></span>
-      <span class="ad">TOEFL Kart</span>
-      <span class="tanim">İngilizce kelime kartları</span>
-      <span class="gir">Giriş yap</span>
-    </a>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+<header id="ust"></header>
+<main id="icerik">
+<section class="kahraman">
+  <div class="kap">
+    <div>
+      <span class="etiket">Otomasyon · Robotik · Makine görüşü</span>
+      <h1>Makineniz <em>doğru çalışsın</em>, hattınız durmasın.</h1>
+      <p>Ben Sercan Sözer, İzmir'de mekatronik mühendisiyim. PLC ve SCADA yazılımından robotlu hücrelere, 3D makine görüşünden OT ağ güvenliğine kadar projenizi tasarlıyor, yazıyor ve sahada devreye alıyorum.</p>
+      <div class="dugler">
+        <a class="dug dug-ana" href="hizmetler.html">Hizmetleri incele</a>
+        <a class="dug dug-ince" href="#iletisim">Projenizi anlatın</a>
+      </div>
+      <div class="rakamlar">
+        <div><b>10+ proje</b>arıtmadan robotlu hücrelere</div>
+        <div><b>4 PLC platformu</b>Siemens, Beckhoff, CODESYS, Delta</div>
+        <div><b>4 robot markası</b>Fanuc, UR, Kuka, ABB</div>
+      </div>
+    </div>
+    <div class="gorsel"><img src="gorsel/tarama.jpg" alt="Lazer profil sensörüyle taranmış parçanın nokta bulutu" width="620" height="470"></div>
   </div>
-</main>
+</section>
 
-<footer>© <span id="yil"></span> SERSOZ</footer>
-<script>document.getElementById('yil').textContent = new Date().getFullYear();</script>
+<section class="bolum">
+  <div class="kap">
+    <div class="bolum-bas">
+      <div><span class="etiket">Hizmet alanları</span><h2>Neler yapıyorum?</h2><p class="ikinci">Her başlığın altında neler yapılabileceğini ve örnek projeleri bulabilirsiniz.</p></div>
+      <a href="hizmetler.html">Tüm detaylar →</a>
+    </div>
+    <div class="izgara">
+      <a class="kutu" href="hizmetler.html#plc"><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3"/></svg></span><h3>PLC ve makine otomasyonu</h3><p>Yeni makine yazılımı, mevcut hattın revizyonu ve arıza giderme. Siemens, Beckhoff, CODESYS ve Delta.</p><span class="git">Detaylar →</span></a>
+      <a class="kutu" href="hizmetler.html#scada"><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-4 3 3 4-5 2 3"/></svg></span><h3>SCADA, HMI ve tesis revizyonu</h3><p>Arıtma tesisi, kazan ve üretim hatları için SCADA ve operatör ekranları; eski sistemlerin yenilenmesi.</p><span class="git">Detaylar →</span></a>
+      <a class="kutu" href="hizmetler.html#robot"><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h9M8 21v-4l4-6 5 2"/><circle cx="12" cy="11" r="1.8"/><path d="M12 9.2 10.5 5"/><circle cx="10" cy="4" r="1.5"/><path d="M17 13l2 3"/></svg></span><h3>Robot programlama ve robotlu hücreler</h3><p>Fanuc, UR, Kuka ve ABB robotlarla paletleme, ayıklama, dizme ve test hücreleri; PLC ile entegrasyon.</p><span class="git">Detaylar →</span></a>
+      <a class="kutu" href="hizmetler.html#gorus"><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Makine görüşü ve 3D ölçüm</h3><p>Lazer profil sensörleriyle 3D ölçüm, kusur tespiti, eksik parça kontrolü ve sonucun doğrudan PLC&#x27;ye yazılması.</p><span class="git">Detaylar →</span></a>
+      <a class="kutu" href="hizmetler.html#ot"><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>OT ağları ve endüstriyel siber güvenlik</h3><p>Fabrika ağının yapılandırılması, segmentasyon ve OT siber güvenlik düzenlemeleri; endüstriyel haberleşme.</p><span class="git">Detaylar →</span></a>
+      <a class="kutu" href="hizmetler.html#veri"><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Üretim verisi ve izleme (Endüstri 4.0)</h3><p>Makinelerden veri toplama, Grafana panoları, OEE ve verimlilik takibi; Python ile veri analizi.</p><span class="git">Detaylar →</span></a>
+      <a class="kutu" href="hizmetler.html#gomulu"><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="16" r="1.5"/><path d="M8 9.5V13h8v1.5M16 8h-4"/></svg></span><h3>Elektronik kart ve gömülü yazılım</h3><p>Altium ve KiCad ile devre kartı tasarımı, C/C++ gömülü yazılım, elektrik pano ve proje çizimi.</p><span class="git">Detaylar →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="bolum serit">
+  <div class="kap">
+    <div class="bolum-bas">
+      <div><span class="etiket">Bilgi bankası</span><h2>Notlar ve yazılar</h2><p class="ikinci">Sahada öğrendiklerim, çözümler ve teknik notlar.</p></div>
+      <a href="bilgi.html">Tümü →</a>
+    </div>
+    <div class="yazi-liste" id="sonYazilar"><div class="bos">Yazılar yükleniyor…</div></div>
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="kap kisa-hakkimda">
+    <img src="gorsel/sercan.jpg" alt="Sercan Sözer" width="186" height="266" loading="lazy">
+    <div>
+      <span class="etiket">Hakkımda</span>
+      <h2>Arada satış katmanı yok</h2>
+      <p>Süleyman Demirel Üniversitesi Mekatronik Mühendisliği mezunuyum. Arıtma tesislerinden gıda paletleme hatlarına, robotlu test hücrelerinden ATEX'li kaplama makinelerine kadar farklı sektörlerde otomasyon projeleri yürüttüm. Bana yazdığınızda sistemi yazan ve devreye alan kişiyle konuşursunuz.</p>
+      <div class="dugler"><a class="dug dug-koyu" href="hakkimda.html">Özgeçmişimi okuyun</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum serit" id="uygulamalar">
+  <div class="kap">
+    <div class="bolum-bas"><div><span class="etiket">Uygulamalar</span><h2>Geliştirdiğim uygulamalar</h2></div><a href="magaza.html">Mağaza →</a></div>
+    <div class="izgara">
+      <a class="kutu uygulama" href="visioncap.html"><span class="uy-ikon u-vision">VC</span><span><b>VisionCap</b><small>Görüntü işlemeyi kameranla öğren</small></span></a>
+      <a class="kutu uygulama" href="electrolib/"><span class="uy-ikon u-electro">EL</span><span><b>ElectroLib</b><small>Elektronik dersleri ve araçlar</small></span></a>
+      <a class="kutu uygulama" href="mecalib/"><span class="uy-ikon u-meca">ML</span><span><b>MecaLib</b><small>Makine mühendisliği dersleri</small></span></a>
+      <a class="kutu uygulama" href="elif.html"><span class="uy-ikon u-elif">E</span><span><b>Elif&#x27;in Dolabı</b><small>Kişiden kişiye kıyafet kiralama</small></span></a>
+      <a class="kutu uygulama" href="toefl/"><span class="uy-ikon u-toefl">T</span><span><b>TOEFL Kart</b><small>Türkçe çevirili kelime kartları</small></span></a>
+      <a class="kutu uygulama" href="trifed/"><span class="uy-ikon u-trifed">TF</span><span><b>TriFed</b><small>Rota, keşif ve puan</small></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="iletisim">
+  <div class="kap">
+    <div class="iletisim-kutu">
+      <div><h2>Projenizi konuşalım</h2><p>Makinenizi, hattınızı ya da sorununuzu kısaca yazın; ihtiyacı birlikte netleştirip size yol haritası ve teklif sunayım.</p></div>
+      <a class="dug" data-eposta="Proje talebi" href="mailto:sercansozer20@gmail.com">E-posta gönder</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="alt"></footer>
+<script src="site.js?v=20261220a"></script>
+<script type="module" src="bilgi.js?v=20261220a" data-son="3"></script>
 </body>
 </html>
