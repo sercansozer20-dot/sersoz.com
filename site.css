@@ -255,7 +255,7 @@ td:last-child { color: #a3a7ae; }
 /* ================================================================ PAFTA
    Site bir teknik resim paftası gibi: çerçeve, bölge işaretleri, antet (başlık bloğu),
    parça listesi, revizyon tablosu. Çizgi kalınlıkları: dış çerçeve 1.5px, iç 1px. */
-.pafta { background: var(--kagit); border: 1.5px solid var(--ink); min-height: calc(100svh - 24px); position: relative; display: flex; flex-direction: column; }
+.pafta { background: var(--kagit); border: 1.5px solid var(--ink); min-height: calc(100svh - 24px); position: relative; display: flex; flex-direction: column; overflow: clip; container-type: inline-size; }
 .pafta > main { flex: 1; }
 .bolge { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); font: 13px/1 var(--mono); color: var(--gri); border-bottom: 1px solid var(--ink); }
 .bolge span { text-align: center; padding: 5px 0; border-left: 1px solid var(--cizgi); }
@@ -399,3 +399,68 @@ td:last-child { color: #a3a7ae; }
 .tablo.cv td li { margin: 3px 0; }
 .tablo.cv td li::marker { color: var(--ana); }
 .tablo.cv td:first-child { width: 170px; }
+
+/* ================================================================ RENK
+   Her hizmetin kendi rengi var (--r, satıra/maddeye style ile verilir). Ana çizim renkli,
+   sahne koyu çelik mavisi, iletişim turuncu. */
+:root { --celik: #12324a; --celik-2: #1b4462; --sari: #f5b800; }
+.sahne { background: radial-gradient(120% 90% at 85% 0%, #1f5277 0%, var(--celik) 55%, #0c2333 100%); color: #fff; border-bottom: 1px solid var(--ink); padding-bottom: clamp(32px, 4vw, 56px); }
+.sahne .kafa h1 { color: #fff; }
+.sahne .kafa p { color: #c9dbe8; }
+.sahne .antet { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.55); color: #fff; }
+.sahne .antet dt { color: #9fbcd1; border-color: rgba(255,255,255,.18); }
+.sahne .antet dd { border-color: rgba(255,255,255,.18); }
+.sahne .antet a { color: #ffd45c; }
+.sahne .sekil { border: 0; background: #f4f7f9; padding: 0; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); background-image: linear-gradient(#e3eaef 1px, transparent 1px), linear-gradient(90deg, #e3eaef 1px, transparent 1px); background-size: 24px 24px; }
+.sahne .sekil .cizim-kap { padding: 16px 12px 0; }
+.sahne .sekil figcaption { color: #4c5964; background: #fff; padding: 12px 16px; border-top: 1px solid #d3dde4; }
+.cizim .balon .lider { stroke: var(--r, var(--ana)); stroke-width: 1.6; }
+.cizim .balon .nokta { fill: var(--r, var(--ana)); }
+.cizim .balon .halka { fill: var(--r, var(--ana)); stroke: #fff; stroke-width: 2.5; }
+.cizim .balon .no { fill: #fff; }
+.cizim .balon:hover .halka, .cizim .balon:focus .halka { fill: var(--ink); stroke: var(--r); }
+.cizim .balon:hover .no, .cizim .balon:focus .no { fill: #fff; }
+
+.poz { border-color: var(--r, var(--ana)); background: var(--r, var(--ana)); color: #fff; }
+.tablo td:first-child .poz { width: 32px; height: 32px; font-size: 14px; }
+.tablo tr[style] td:first-child { text-align: center; }
+.tablo tr[style]:hover td { background: color-mix(in srgb, var(--r) 7%, white); }
+.tablo tr[style] td a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--r); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.detay { border-color: var(--r, var(--ink)); box-shadow: 0 1px 0 var(--r, var(--ink)); }
+.detay-bas { background: color-mix(in srgb, var(--r, var(--ana)) 14%, white); border-bottom-color: var(--r, var(--ink)); }
+.detay-bas .poz { width: 40px; height: 40px; font-size: 16px; }
+.detay-fig { border-color: color-mix(in srgb, var(--r) 35%, white); background-color: color-mix(in srgb, var(--r) 4%, white); background-image: linear-gradient(color-mix(in srgb, var(--r) 12%, white) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--r) 12%, white) 1px, transparent 1px); }
+.detay .cizim .d { fill: color-mix(in srgb, var(--r) 16%, white); }
+.detay .cizim .dolu, .detay .cizim .nokta { fill: var(--r); }
+.detay .cizim .lider { stroke: var(--r); stroke-width: 2.2; }
+.detay .liste-tablo { border-color: color-mix(in srgb, var(--r) 55%, var(--ink)); }
+.detay .liste-tablo th { background: color-mix(in srgb, var(--r) 10%, white); }
+.detay .liste-tablo td::before { background: var(--r); height: 2px; }
+.detay .dug-ana { background: var(--r); border-color: var(--r); color: #fff; }
+.detay .dug-ana:hover { background: var(--ink); border-color: var(--ink); }
+.akis li:nth-child(1) { --r: #2f6fdb; } .akis li:nth-child(2) { --r: #0f9d8a; } .akis li:nth-child(3) { --r: #7a4be0; } .akis li:nth-child(4) { --r: #d99a00; } .akis li:nth-child(5) { --r: #14a05a; }
+.akis li { border-top: 4px solid var(--r); }
+
+.son { background: var(--ana); border-top: 1px solid var(--ink); margin: 0; max-width: none; padding-left: var(--kenar); }
+.son h2, .son p { color: var(--ink); }
+.son .eposta { color: var(--ink); }
+.son > .antet { background: #fff; }
+.kafa.kisi { position: relative; }
+.kafa.kisi figure { background: #fff; box-shadow: 10px 10px 0 var(--sari); }
+.tablo.cv td:first-child { color: var(--celik-2); font-weight: 600; }
+/* tam genişlik çelik mavisi bant (kap içindeyken de kenardan kenara) */
+.bant { position: relative; color: #fff; background: var(--celik); margin-inline: calc(50% - 50cqw); padding-inline: calc(50cqw - 50%); }
+.kafa.bant { padding-bottom: clamp(32px, 5vw, 56px); margin-bottom: clamp(32px, 5vw, 56px); background: radial-gradient(90% 140% at 90% 0%, #1f5277, var(--celik) 60%); }
+.bant h1, .bant h2 { color: #fff; }
+.bant p, .bant .not { color: #c9dbe8; }
+.bant .antet { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.55); color: #fff; }
+.bant .antet dt { color: #9fbcd1; border-color: rgba(255,255,255,.18); }
+.bant .antet dd { border-color: rgba(255,255,255,.18); }
+.projeler { margin: clamp(24px, 4vw, 48px) 0; }
+.projeler .tablo { border-color: rgba(255,255,255,.5); }
+.projeler .tablo th { background: rgba(255,255,255,.08); color: #9fbcd1; border-color: rgba(255,255,255,.35); }
+.projeler .tablo td { color: #fff; border-color: rgba(255,255,255,.15); }
+.projeler .tablo td:first-child { color: #ffd45c; }
+.projeler .tablo td.arac { color: #c9dbe8; }
+.projeler .tablo tr:hover td { background: rgba(255,255,255,.05); }
