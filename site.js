@@ -22,7 +22,7 @@
       '<button type="button" class="menu-ac" aria-expanded="false" aria-controls="anaMenu">Menü</button>' +
       '<nav class="menu" id="anaMenu" aria-label="Ana menü">' +
         l('hizmetler.html', 'Hizmetler') + l('bilgi.html', 'Bilgi Bankası') + l('hakkimda.html', 'Hakkımda') +
-        '<a class="dug dug-ana dug-kucuk" href="index.html#iletisim">İletişim</a>' +
+        '<a class="dug" href="index.html#iletisim">İletişime geçin</a>' +
       '</nav></div>';
     var dug = ust.querySelector('.menu-ac'), menu = ust.querySelector('.menu');
     dug.addEventListener('click', function () {
@@ -35,7 +35,7 @@
   var alt = document.getElementById('alt');
   if (alt) {
     alt.className = 'alt';
-    alt.innerHTML = '<div class="kap"><div>' +
+    alt.innerHTML = '<div class="kap"><div class="alt-izgara">' +
       '<div><a class="logo" href="index.html" aria-label="SERSOZ ana sayfa">' + WM + '</a>' +
         '<p>Otomasyon, robotik ve makine görüşü mühendisliği. İzmir merkezli, sahada her yerde.</p></div>' +
       '<div><h3>Site</h3><ul>' +
@@ -48,7 +48,7 @@
       '<div><h3>İletişim</h3><ul>' +
         '<li><a href="mailto:' + SITE.eposta + '">' + SITE.eposta + '</a></li>' +
         '<li>İzmir, Türkiye</li></ul></div>' +
-      '</div><div class="alt-alt">© ' + new Date().getFullYear() + ' SERSOZ · ' + SITE.ad + '</div></div>';
+      '</div><div class="alt-alt"><span>© ' + new Date().getFullYear() + ' SERSOZ · ' + SITE.ad + '</span><span>Mekatronik mühendisliği · İzmir</span></div></div>';
   }
 
   document.querySelectorAll('[data-eposta]').forEach(function (a) {

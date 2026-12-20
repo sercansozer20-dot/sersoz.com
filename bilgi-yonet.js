@@ -7,7 +7,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { FIREBASE, esc, tarih, markdown } from "./bilgi.js?v=20261220a";
+import { FIREBASE, esc, tarih, markdown } from "./bilgi.js?v=20261220b";
 
 const YONETICI = "sercansozer20@gmail.com";
 const app = initializeApp(FIREBASE);
